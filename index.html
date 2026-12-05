@@ -530,7 +530,7 @@
   <!-- JAVASCRIPT APPLICATION ENGINE                                         -->
   <!-- ===================================================================== -->
   <script>
-    const STORAGE_KEY = 'thai_forensic_report_builder_v3';
+    const STORAGE_KEY = 'thai_forensic_report_builder_v4';
     const THAI_MONTHS = [
       'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
       'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
@@ -541,436 +541,519 @@
     // ---------------------------------------------------------------------
     function getFactoryDefaultSchema() {
       return {
-        config: {
-          title: 'ระบบช่วยเขียนรายงานการชันสูตรพลิกศพ',
-          subtitle: 'Forensic Post-Mortem Examination Report Builder',
-          theme: 'emerald',
-          reportPrefix: '',
-          reportSuffix: '',
-          sentenceJoiner: ' '
+        "config": {
+          "title": "ระบบช่วยเขียนรายงานการชันสูตรพลิกศพ",
+          "subtitle": "Forensic Post-Mortem Examination Report Builder",
+          "theme": "emerald",
+          "reportPrefix": "",
+          "reportSuffix": "",
+          "sentenceJoiner": " "
         },
-        sections: [
+        "sections": [
           {
-            id: 'sec_general',
-            title: 'ข้อมูลทั่วไปและสถานที่พบศพ',
-            repeatable: false,
-            itemPrefix: '',
-            itemConnector: ' ',
-            fields: [
+            "id": "sec_demographics",
+            "title": "ข้อมูลผู้เสียชีวิต (เพศ อายุ รูปร่าง) ",
+            "repeatable": false,
+            "itemPrefix": "",
+            "itemConnector": " ",
+            "fields": [
               {
-                id: 'examDateTime',
-                label: 'วันและเวลาที่ตรวจชันสูตร',
-                type: 'datetime',
-                options: [],
-                defaultValue: '',
-                placeholder: '',
-                template: 'ตรวจชันสูตรพลิกศพเมื่อ{value}',
-                connector: 'default',
-                customConnector: '',
-                skipIfEmpty: true
-              },
-              {
-                id: 'sceneLocation',
-                label: 'สถานที่พบศพ / สถานที่ชันสูตร',
-                type: 'text',
-                options: [],
-                defaultValue: '',
-                placeholder: 'เช่น ภายในห้องพักเลขที่..., บนพื้นผิวจราจรถนน...',
-                template: 'ณ {value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
-              },
-              {
-                id: 'bodyPosition',
-                label: 'ท่าทางของศพเมื่อแรกพบ',
-                type: 'select',
-                options: [
-                  'ไม่ระบุ',
-                  'นอนหงายเหยียดยาวอยู่บนพื้น',
-                  'นอนคว่ำหน้าอยู่บนพื้น',
-                  'นอนตะแคงขวา',
-                  'นอนตะแคงซ้าย',
-                  'นอนคุดคู้',
-                  'แขวนคออยู่ในท่ายืน เท้าลอยพ้นพื้น',
-                  'แขวนคออยู่ในท่านั่ง'
+                "id": "gender",
+                "label": "เพศ",
+                "type": "radio",
+                "options": [
+                  "ชาย",
+                  "หญิง",
+                  "ไม่สามารถระบุเพศได้แน่ชัด"
                 ],
-                defaultValue: 'นอนหงายเหยียดยาวอยู่บนพื้น',
-                placeholder: '',
-                template: 'พบศพอยู่ในท่า{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
+                "defaultValue": "",
+                "placeholder": "",
+                "template": "ศพ{value}",
+                "connector": "none",
+                "customConnector": "",
+                "skipIfEmpty": true
               },
               {
-                id: 'clothing',
-                label: 'การแต่งกายและสภาพเสื้อผ้า',
-                type: 'text',
-                options: [],
-                defaultValue: '',
-                placeholder: 'เช่น สวมเสื้อยืดคอกลมสีดำ กางเกงขายาว...',
-                template: 'การแต่งกาย{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "ethnicity",
+                "label": "ลักษณะเชื้อชาติ / สัญชาติ",
+                "type": "text",
+                "options": [],
+                "defaultValue": "ไทย",
+                "placeholder": "",
+                "template": "{value}",
+                "connector": "none",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "age",
+                "label": "อายุประมาณ  / วัย",
+                "type": "select",
+                "options": [
+                  "วัยชรา",
+                  "วัยกลางคน",
+                  "วัยรุ่น",
+                  "วัยเด็ก",
+                  "วัยทารก"
+                ],
+                "defaultValue": "",
+                "placeholder": "",
+                "template": "วัย{value} ปี",
+                "connector": "none",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "build",
+                "label": "รูปร่าง",
+                "type": "radio",
+                "options": [
+                  "ผอมมาก",
+                  "ผอม",
+                  "สมส่วน",
+                  "อ้วน",
+                  "อ้วนมาก"
+                ],
+                "defaultValue": "",
+                "placeholder": "",
+                "template": "รูปร่าง{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "fld_1796461321788",
+                "label": "สีผิว",
+                "type": "radio",
+                "options": [
+                  "ขาว",
+                  "ครีม",
+                  "เหลือง",
+                  "น้ำตาล",
+                  "ดำ"
+                ],
+                "defaultValue": "",
+                "placeholder": "",
+                "template": "ผิวสี{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "height",
+                "label": "เส้นผม",
+                "type": "select",
+                "options": [
+                  "ผมตรง",
+                  "ผมหยักศก",
+                  "ผมหยิก",
+                  "ไม่มีผม"
+                ],
+                "defaultValue": "",
+                "placeholder": "",
+                "template": "{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "skinHair",
+                "label": "สีผม",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "เช่น ดำ, หงอกขาว",
+                "template": "สี{value}",
+                "connector": "none",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "fld_1796461731917",
+                "label": "ทรงผม",
+                "type": "select",
+                "options": [
+                  "ตัดสั้น",
+                  "ไว้ยาว"
+                ],
+                "defaultValue": "",
+                "placeholder": "",
+                "template": "{value}",
+                "connector": "none",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "fld_1796461739499",
+                "label": "การแต่งกาย",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "เช่น สวมเสื้อลายดอกสีเหลือง พื้นดำ กางเกงขาสั้นสีขาว",
+                "template": "{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "fld_1796461887727",
+                "label": "ท่าที่พบศพ",
+                "type": "text",
+                "options": [],
+                "defaultValue": "นอนหงาย",
+                "placeholder": "",
+                "template": "{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "fld_1796461987934",
+                "label": "อธิบายสถานที่พบ",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "เข่น อยู่บนเตียง ในห้องนอนภายในบ้านชั้นเดียว",
+                "template": "{value}",
+                "connector": "none",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "fld_1796464128760",
+                "label": "อื่นๆ",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "",
+                "template": "{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
               }
             ]
           },
           {
-            id: 'sec_demographics',
-            title: 'ข้อมูลผู้เสียชีวิต (เพศ อายุ รูปร่าง)',
-            repeatable: false,
-            itemPrefix: '',
-            itemConnector: ' ',
-            fields: [
+            "id": "sec_postmortem",
+            "title": "การเปลี่ยนแปลงหลังการตาย (Post-mortem Changes)",
+            "repeatable": false,
+            "itemPrefix": "",
+            "itemConnector": " ",
+            "fields": [
               {
-                id: 'gender',
-                label: 'เพศ',
-                type: 'radio',
-                options: ['ชาย', 'หญิง', 'ไม่สามารถระบุเพศได้แน่ชัด'],
-                defaultValue: 'ชาย',
-                placeholder: '',
-                template: 'ผู้เสียชีวิตเป็นเพศ{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "fld_1796462992204",
+                "label": "ไม่ต้องกรอก",
+                "type": "text",
+                "options": [],
+                "defaultValue": "สภาพศพ",
+                "placeholder": "",
+                "template": "{value}",
+                "connector": "default",
+                "customConnector": "",
+                "skipIfEmpty": true
               },
               {
-                id: 'ethnicity',
-                label: 'ลักษณะเชื้อชาติ / สัญชาติ',
-                type: 'select',
-                options: ['ไม่ระบุ', 'ชาวไทย', 'ชาวเอเชีย', 'ชาวต่างชาติ (ผิวขาว)', 'ชาวต่างชาติ (ผิวดำ)'],
-                defaultValue: 'ชาวไทย',
-                placeholder: '',
-                template: '{value}',
-                connector: 'none',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "fld_1796462765964",
+                "label": "เยื่อบุตา",
+                "type": "select",
+                "options": [
+                  "ซีด",
+                  "มีของเหลวคั่ง",
+                  "ไม่ระบุ"
+                ],
+                "defaultValue": "เกิดการแข็งตัวของกล้ามเนื้อเต็มที่ทั่วร่างกาย",
+                "placeholder": "",
+                "template": "เยื่อบุตา{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
               },
               {
-                id: 'age',
-                label: 'อายุประมาณ (ปี)',
-                type: 'number',
-                options: [],
-                defaultValue: '35',
-                placeholder: 'เช่น 35',
-                template: 'อายุประมาณ {value} ปี',
-                connector: 'none',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "fld_1796463020331",
+                "label": "เล็บมือ",
+                "type": "select",
+                "options": [
+                  "ซีด",
+                  "ไม่ระบุ"
+                ],
+                "defaultValue": "",
+                "placeholder": "",
+                "template": "เล็บมือ{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
               },
               {
-                id: 'build',
-                label: 'รูปร่าง',
-                type: 'radio',
-                options: ['สันทัด', 'ผอม', 'ท้วม', 'อ้วน'],
-                defaultValue: 'สันทัด',
-                placeholder: '',
-                template: 'รูปร่าง{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "livorMortis",
+                "label": "การตกสู่เบื้องต่ำของเลือด (Livor mortis)",
+                "type": "select",
+                "options": [
+                  "ไม่ระบุ",
+                  "พบปื้นสีแดงคล้ำจากการตกของเลือดสู่เบื้องต่ำภายหลังการตาย",
+                  "ไม่พบปื้นสีแดงคล้ำจากการตกของเลือดสู่เบื้องต่ำภายหลังการตาย"
+                ],
+                "defaultValue": "พบปื้นสีแดงคล้ำจากการตกของเลือดสู่เบื้องต่ำภายหลังการตาย",
+                "placeholder": "",
+                "template": "{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
               },
               {
-                id: 'height',
-                label: 'ส่วนสูงประมาณ (ซม.)',
-                type: 'number',
-                options: [],
-                defaultValue: '',
-                placeholder: 'เช่น 170',
-                template: 'ส่วนสูงประมาณ {value} เซนติเมตร',
-                connector: 'none',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "fld_1796463331385",
+                "label": "บริวเณ (Livor mortis)",
+                "type": "text",
+                "options": [],
+                "defaultValue": "หลัง",
+                "placeholder": "ลำตัว หลัง มือ เท้า",
+                "template": "บริเวณ{value}",
+                "connector": "none",
+                "customConnector": "",
+                "skipIfEmpty": true
               },
               {
-                id: 'skinHair',
-                label: 'สีผิวและลักษณะเส้นผม',
-                type: 'text',
-                options: [],
-                defaultValue: '',
-                placeholder: 'เช่น ผิวสองสี ผมสั้นรองทรงสีดำ',
-                template: '{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "fld_1796463394019",
+                "label": "ปริมาณ (Livor mortis)",
+                "type": "radio",
+                "options": [
+                  "น้อย",
+                  "ปานกลาง",
+                  "มาก",
+                  "ไม่ระบุ"
+                ],
+                "defaultValue": "หลัง",
+                "placeholder": "ลำตัว หลัง มือ เท้า",
+                "template": "ปริมาณ{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "rigorMortis",
+                "label": "การแข็งตัวของกล้ามเนื้อ (Rigor mortis)",
+                "type": "select",
+                "options": [
+                  "ศพยังไม่แข็งตัว",
+                  "ศพแข็งตัวถึงขากรรไกร",
+                  "ศพแข็งตัวถึงลำคอ",
+                  "ศพแข็งตัวถึงแขน",
+                  "ศพแข็งตัวถึงเข่า",
+                  "กล้ามเนื้อคลายตัวหมดแล้ว",
+                  "ไม่ระบุ"
+                ],
+                "defaultValue": "",
+                "placeholder": "",
+                "template": "{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "algorMortis",
+                "label": "อุณหภูมิร่างกาย (Algor mortis)",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "หากไม่พบ ไม่ต้องกรอก",
+                "template": "อุณหภูมิร่างกาย{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "decomposition",
+                "label": "สภาพศพและการเน่าเปื่อย",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "หากไม่พบ ไม่ต้องกรอก",
+                "template": "{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "fld_1796464144645",
+                "label": "อื่นๆ",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "",
+                "template": "{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
               }
             ]
           },
           {
-            id: 'sec_postmortem',
-            title: 'การเปลี่ยนแปลงหลังการตาย (Post-mortem Changes)',
-            repeatable: false,
-            itemPrefix: '',
-            itemConnector: ' ',
-            fields: [
+            "id": "sec_wounds",
+            "title": "รายการบาดแผลที่ตรวจพบ (เพิ่มได้หลายรายการ)",
+            "repeatable": true,
+            "itemPrefix": "",
+            "itemConnector": " ",
+            "emptyMessage": "ไม่พบบาดแผลตามร่างกาย",
+            "fields": [
               {
-                id: 'algorMortis',
-                label: 'อุณหภูมิร่างกาย (Algor mortis)',
-                type: 'radio',
-                options: ['ตัวเย็นตามอุณหภูมิห้อง', 'ร่างกายยังอุ่นอยู่'],
-                defaultValue: 'ตัวเย็นตามอุณหภูมิห้อง',
-                placeholder: '',
-                template: 'การเปลี่ยนแปลงหลังการตายพบว่า{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
-              },
-              {
-                id: 'rigorMortis',
-                label: 'การแข็งตัวของกล้ามเนื้อ (Rigor mortis)',
-                type: 'select',
-                options: [
-                  'ไม่ระบุ',
-                  'ยังไม่เกิดการแข็งตัวของกล้ามเนื้อ',
-                  'เริ่มเกิดการแข็งตัวของกล้ามเนื้อบริเวณขากรรไกรและลำคอ',
-                  'เกิดการแข็งตัวของกล้ามเนื้อเต็มที่ทั่วร่างกาย',
-                  'การแข็งตัวของกล้ามเนื้อเริ่มคลายตัว',
-                  'การแข็งตัวของกล้ามเนื้อคลายตัวหมดแล้ว'
+                "id": "woundType",
+                "label": "ชนิดบาดแผล",
+                "type": "select",
+                "options": [
+                  "แผลถลอก",
+                  "แผลฟกช้ำ",
+                  "แผลฉีกขาดขอบไม่เรียบ",
+                  "แผลถูกของมีคมบาด",
+                  "แผลถูกแทง",
+                  "แผลกระสุนปืนทางเข้า",
+                  "แผลกระสุนปืนทางออก",
+                  "แผลไฟไหม้/น้ำร้อนลวก",
+                  "ไม่ระบุ"
                 ],
-                defaultValue: 'เกิดการแข็งตัวของกล้ามเนื้อเต็มที่ทั่วร่างกาย',
-                placeholder: '',
-                template: '{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
+                "defaultValue": "",
+                "placeholder": "",
+                "template": "พบ{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
               },
               {
-                id: 'livorMortis',
-                label: 'การตกสู่เบื้องต่ำของเลือด (Livor mortis)',
-                type: 'select',
-                options: [
-                  'ไม่ระบุ',
-                  'ยังไม่พบการตกสู่เบื้องต่ำของเลือด',
-                  'พบการตกสู่เบื้องต่ำของเลือดบริเวณด้านหลังลำตัว กดจาง (Blanching)',
-                  'พบการตกสู่เบื้องต่ำของเลือดบริเวณด้านหลังลำตัว กดไม่จาง (Non-blanching)',
-                  'พบการตกสู่เบื้องต่ำของเลือดบริเวณด้านหน้าลำตัว กดไม่จาง (Non-blanching)',
-                  'พบการตกสู่เบื้องต่ำของเลือดบริเวณส่วนล่างของแขนและขา กดไม่จาง (Non-blanching)'
-                ],
-                defaultValue: 'พบการตกสู่เบื้องต่ำของเลือดบริเวณด้านหลังลำตัว กดไม่จาง (Non-blanching)',
-                placeholder: '',
-                template: '{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "woundLocation",
+                "label": "ตำแหน่งบนร่างกาย",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "เช่น หน้าผากด้านขวา",
+                "template": "บริเวณ{value}",
+                "connector": "none",
+                "customConnector": "",
+                "skipIfEmpty": true
               },
               {
-                id: 'decomposition',
-                label: 'สภาพศพและการเน่าเปื่อย',
-                type: 'select',
-                options: [
-                  'ยังไม่พบการเน่าเปื่อย',
-                  'เริ่มมีกลิ่นเหม็นเน่าและหน้าท้องเริ่มอืด',
-                  'สภาพศพขึ้นอืดเขียวคล้ำทั่วร่าง ผิวหนังพองและหลุดลอก'
-                ],
-                defaultValue: 'ยังไม่พบการเน่าเปื่อย',
-                placeholder: '',
-                template: '{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "woundSize",
+                "label": "ขนาด (ซม.)",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "เช่น 2.0 x 3.5",
+                "template": "ขนาดประมาณ {value} เซนติเมตร",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
               },
               {
-                id: 'timeSinceDeath',
-                label: 'ระยะเวลาเสียชีวิตโดยประมาณ (ชั่วโมง)',
-                type: 'text',
-                options: [],
-                defaultValue: '',
-                placeholder: 'เช่น 6-12 ชั่วโมง',
-                template: 'คาดว่าเสียชีวิตมาแล้วประมาณ {value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "woundDetails",
+                "label": "ลักษณะจำเพาะเพิ่มเติม",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "เช่น ขอบแผลฟกช้ำ มีเลือดซึม",
+                "template": "{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
               }
             ]
           },
           {
-            id: 'sec_external',
-            title: 'การตรวจร่างกายภายนอกตามระบบ',
-            repeatable: false,
-            itemPrefix: '',
-            itemConnector: ' ',
-            fields: [
+            "id": "sec_1796464742883",
+            "title": "ประวัติการรักษา การเสียชีวิต",
+            "repeatable": false,
+            "itemPrefix": "รายการที่ {index}:",
+            "itemConnector": " ",
+            "emptyMessage": "",
+            "fields": [
               {
-                id: 'examHead',
-                label: 'ศีรษะ ใบหน้า และดวงตา',
-                type: 'checkbox',
-                options: [
-                  'ปกติ ไม่พบบาดแผล เยื่อบุตาไม่ซีด',
-                  'เยื่อบุตาซีด',
-                  'พบจุดเลือดออกที่เยื่อบุตา (Petechial hemorrhage)',
-                  'ใบหน้าเขียวคล้ำ ลิ้นจุกปาก',
-                  'มีเลือดไหลออกจากรูหูและรูจมูก'
-                ],
-                defaultValue: ['ปกติ ไม่พบบาดแผล เยื่อบุตาไม่ซีด'],
-                placeholder: '',
-                template: 'ตรวจสภาพศพภายนอกบริเวณศีรษะและใบหน้าพบ{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "fld_1796464851176",
+                "label": "ไม่ต้องกรอกช่องนี้",
+                "type": "text",
+                "options": [],
+                "defaultValue": "ประวัติ",
+                "placeholder": "",
+                "template": "{value}",
+                "connector": "default",
+                "customConnector": "",
+                "skipIfEmpty": true
               },
               {
-                id: 'examNeck',
-                label: 'ลำคอ',
-                type: 'select',
-                options: [
-                  'ปกติ ไม่พบบาดแผลหรือรอยกดรัด หลอดลมอยู่แนวกลาง',
-                  'พบรอยกดรัดบริเวณลำคอ ลักษณะเฉียงขึ้นไปทางด้านหลังใบหู ไม่ครบรอบวง',
-                  'พบรอยกดรัดแนวขวางรอบลำคอร่วมกับรอยฟกช้ำ',
-                  'พบรอยฟกช้ำและรอยเล็บข่วนบริเวณลำคอ'
-                ],
-                defaultValue: 'ปกติ ไม่พบบาดแผลหรือรอยกดรัด หลอดลมอยู่แนวกลาง',
-                placeholder: '',
-                template: 'บริเวณลำคอ{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "fld_1796464913970",
+                "label": "โรคประจำตัว",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "เบาหวาน, ความดัน, ไขมัน, ...",
+                "template": "โรคประจำตัว {value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
               },
               {
-                id: 'examTrunk',
-                label: 'ทรวงอกและหน้าท้อง',
-                type: 'select',
-                options: [
-                  'ปกติ สมมาตรกันดี ไม่พบลักษณะกระดูกซี่โครงหักผิดรูป',
-                  'พบร่องรอยการกดหน้าอกช่วยชีวิต (CPR) บริเวณกลางหน้าอก',
-                  'คลำพบกระดูกซี่โครงหักและทรวงอกยุบตัวผิดรูป',
-                  'หน้าท้องบวมตึงผิดปกติ'
-                ],
-                defaultValue: 'ปกติ สมมาตรกันดี ไม่พบลักษณะกระดูกซี่โครงหักผิดรูป',
-                placeholder: '',
-                template: 'บริเวณทรวงอกและหน้าท้อง{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "fld_1796465079854",
+                "label": "เหตุการณ์ที่ทำให้ status เปลี่ยน/ status เดิม",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "เช่น 1 ปีก่อน ล้ม มีICH, ติดเตียงมา 5 ปี, ...",
+                "template": "{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
               },
               {
-                id: 'examExtremities',
-                label: 'แขน ขา มือ และเท้า',
-                type: 'checkbox',
-                options: [
-                  'ปกติ ไม่ผิดรูป เล็บมือและเล็บเท้าไม่เขียวคล้ำ',
-                  'ปลายนิ้วมือและเล็บเท้าเขียวคล้ำ (Cyanosis)',
-                  'พบรอยเข็มฉีดยาบริเวณข้อพับแขน',
-                  'พบบาดแผลลักษณะป้องกันตัว (Defense wounds) บริเวณท่อนแขนและฝ่ามือ',
-                  'แขนหรือขาผิดรูปสงสัยกระดูกหัก'
-                ],
-                defaultValue: ['ปกติ ไม่ผิดรูป เล็บมือและเล็บเท้าไม่เขียวคล้ำ'],
-                placeholder: '',
-                template: 'บริเวณแขน ขา มือ และเท้า{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "fld_1796465170504",
+                "label": "อาการผิดปกติก่อนเสียชีวิต",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "เช่น 3 วันก่อนเริ่มซึมลง, 7 วัน เริ่มเหนื่อย",
+                "template": "{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "fld_1796465233552",
+                "label": "เหตุการณ์และผู้มาพบศพ",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "เช่น เช้านี้ลูกมาชายมาพบว่าเสียชีวิตแล้ว",
+                "template": "{value}",
+                "connector": "space",
+                "customConnector": "",
+                "skipIfEmpty": true
+              },
+              {
+                "id": "fld_1796465322851",
+                "label": "ช่องสำหรับบรรยายด้วยตนเอง (ไม่ต้องกรอกช่องก่อนๆหากจะกรอกช่องนี้)",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "",
+                "template": "{value}",
+                "connector": "none",
+                "customConnector": "",
+                "skipIfEmpty": true
               }
             ]
           },
           {
-            id: 'sec_wounds',
-            title: 'รายการบาดแผลที่ตรวจพบ (เพิ่มได้หลายรายการ)',
-            repeatable: true,
-            itemPrefix: 'บาดแผลที่ {index}:',
-            itemConnector: ' ',
-            emptyMessage: 'ไม่พบบาดแผลภายนอกที่เกิดจากการถูกทำร้ายตามร่างกาย',
-            fields: [
+            "id": "sec_opinion",
+            "title": "ข้อสันนิษฐานการตายเบื้องต้น",
+            "repeatable": false,
+            "itemPrefix": "",
+            "itemConnector": " ",
+            "fields": [
               {
-                id: 'woundType',
-                label: 'ชนิดบาดแผล',
-                type: 'select',
-                options: [
-                  'แผลถลอก (Abrasion)',
-                  'แผลฟกช้ำ (Contusion)',
-                  'แผลฉีกขาดขอบไม่เรียบ (Laceration)',
-                  'แผลถูกของมีคมบาด (Incised wound)',
-                  'แผลถูกแทง (Stab wound)',
-                  'แผลกระสุนปืนทางเข้า (Gunshot entrance wound)',
-                  'แผลกระสุนปืนทางออก (Gunshot exit wound)',
-                  'แผลไฟไหม้/น้ำร้อนลวก (Burn)'
-                ],
-                defaultValue: 'แผลถลอก (Abrasion)',
-                placeholder: '',
-                template: '{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
-              },
-              {
-                id: 'woundLocation',
-                label: 'ตำแหน่งบนร่างกาย',
-                type: 'text',
-                options: [],
-                defaultValue: '',
-                placeholder: 'เช่น หน้าผากด้านขวา',
-                template: 'บริเวณ{value}',
-                connector: 'none',
-                customConnector: '',
-                skipIfEmpty: true
-              },
-              {
-                id: 'woundSize',
-                label: 'ขนาด (ซม.)',
-                type: 'text',
-                options: [],
-                defaultValue: '',
-                placeholder: 'เช่น 2.0 x 3.5',
-                template: 'ขนาดประมาณ {value} เซนติเมตร',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
-              },
-              {
-                id: 'woundDetails',
-                label: 'ลักษณะจำเพาะเพิ่มเติม',
-                type: 'text',
-                options: [],
-                defaultValue: '',
-                placeholder: 'เช่น ขอบแผลฟกช้ำ มีเลือดซึม',
-                template: 'ลักษณะ{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
-              }
-            ]
-          },
-          {
-            id: 'sec_opinion',
-            title: 'ความเห็นเบื้องต้นและสาเหตุการตาย',
-            repeatable: false,
-            itemPrefix: '',
-            itemConnector: ' ',
-            fields: [
-              {
-                id: 'causeOfDeath',
-                label: 'สันนิษฐานสาเหตุการตายเบื้องต้น',
-                type: 'select',
-                options: [
-                  'ยังไม่สามารถระบุสาเหตุการตายได้แน่ชัดจากการตรวจสภาพศพภายนอก',
-                  'สันนิษฐานว่าเกิดจากระบบหายใจและไหลเวียนโลหิตล้มเหลว',
-                  'ขาดอากาศหายใจจากการผูกคอ',
-                  'เสียเลือดมากจากบาดแผลฉกรรจ์และการบาดเจ็บของอวัยวะภายใน',
-                  'บาดเจ็บที่ศีรษะและสมองอย่างรุนแรง',
-                  'ขาดอากาศหายใจจากการจมน้ำ'
-                ],
-                defaultValue: 'ยังไม่สามารถระบุสาเหตุการตายได้แน่ชัดจากการตรวจสภาพศพภายนอก',
-                placeholder: '',
-                template: 'ความเห็นเบื้องต้น{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
-              },
-              {
-                id: 'furtherAction',
-                label: 'ความเห็นการส่งตรวจเพิ่มเติม',
-                type: 'select',
-                options: [
-                  'เห็นควรส่งศพไปผ่าชันสูตรอย่างละเอียดที่แผนกนิติเวชศาสตร์ เพื่อหาสาเหตุการตายที่แท้จริงต่อไป',
-                  'เห็นควรส่งตรวจหาสารเสพติดและแอลกอฮอล์ในเลือดร่วมกับการผ่าชันสูตรอย่างละเอียด',
-                  'ญาติไม่ติดใจสาเหตุการเสียชีวิต อนุญาตให้รับศพไปประกอบพิธีทางศาสนาได้'
-                ],
-                defaultValue: 'เห็นควรส่งศพไปผ่าชันสูตรอย่างละเอียดที่แผนกนิติเวชศาสตร์ เพื่อหาสาเหตุการตายที่แท้จริงต่อไป',
-                placeholder: '',
-                template: '{value}',
-                connector: 'space',
-                customConnector: '',
-                skipIfEmpty: true
+                "id": "causeOfDeath",
+                "label": "สันนิษฐานสาเหตุการตายเบื้องต้น",
+                "type": "text",
+                "options": [],
+                "defaultValue": "",
+                "placeholder": "เช่น ตายโดยสาเหตูธรรมชาติ, ตายจากโรค...",
+                "template": "{value}",
+                "connector": "none",
+                "customConnector": "",
+                "skipIfEmpty": true
               }
             ]
           }
@@ -1194,6 +1277,10 @@
 
       if (field.type === 'select') {
         const opts = Array.isArray(field.options) ? field.options : [];
+        const hasBlankOpt = opts.includes('') || opts.includes('ไม่ระบุ');
+        const blankOptionHtml = (!hasBlankOpt || !currentVal)
+          ? `<option value="" ${!currentVal ? 'selected' : ''}>-- เลือก / ไม่ระบุ --</option>`
+          : '';
         return `
           <select
             data-scope="${scope}"
@@ -1203,6 +1290,7 @@
             onchange="handleFieldInputEvent(this)"
             class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus-theme"
           >
+            ${blankOptionHtml}
             ${opts.map(opt => `<option value="${escapeHtml(opt)}" ${currentVal === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`).join('')}
           </select>
         `;
@@ -1525,78 +1613,88 @@
     // ---------------------------------------------------------------------
     function applyQuickPreset(presetKey) {
       initializeFormValuesFromDefaults();
-      formValues.examDateTime = getCurrentLocalDateTimeISO();
 
       if (presetKey === 'hanging') {
-        formValues.sceneLocation = 'ภายในห้องนอนบ้านพัก';
-        formValues.bodyPosition = 'แขวนคออยู่ในท่ายืน เท้าลอยพ้นพื้น';
-        formValues.clothing = 'สวมเสื้อยืดคอกลมสีเทา กางเกงขาสั้นสีดำ';
         formValues.gender = 'ชาย';
-        formValues.ethnicity = 'ชาวไทย';
-        formValues.age = '38';
-        formValues.build = 'สันทัด';
-        formValues.height = '172';
-        formValues.algorMortis = 'ตัวเย็นตามอุณหภูมิห้อง';
-        formValues.rigorMortis = 'เกิดการแข็งตัวของกล้ามเนื้อเต็มที่ทั่วร่างกาย';
-        formValues.livorMortis = 'พบการตกสู่เบื้องต่ำของเลือดบริเวณส่วนล่างของแขนและขา กดไม่จาง (Non-blanching)';
-        formValues.timeSinceDeath = '8-12 ชั่วโมง';
-        formValues.examHead = ['พบจุดเลือดออกที่เยื่อบุตา (Petechial hemorrhage)', 'ใบหน้าเขียวคล้ำ ลิ้นจุกปาก'];
-        formValues.examNeck = 'พบรอยกดรัดบริเวณลำคอ ลักษณะเฉียงขึ้นไปทางด้านหลังใบหู ไม่ครบรอบวง';
-        formValues.examExtremities = ['ปลายนิ้วมือและเล็บเท้าเขียวคล้ำ (Cyanosis)'];
-        formValues.causeOfDeath = 'ขาดอากาศหายใจจากการผูกคอ';
-        formValues.furtherAction = 'เห็นควรส่งศพไปผ่าชันสูตรอย่างละเอียดที่แผนกนิติเวชศาสตร์ เพื่อหาสาเหตุการตายที่แท้จริงต่อไป';
-        repeatableValues.sec_wounds = [];
-      } else if (presetKey === 'traffic') {
-        formValues.sceneLocation = 'บนพื้นผิวจราจรถนนสายหลัก';
-        formValues.bodyPosition = 'นอนคว่ำหน้าอยู่บนพื้น';
-        formValues.clothing = 'สวมเสื้อแจ็คเก็ตแขนยาวสีดำ กางเกงยีนส์ขายาว มีรอยฉีกขาดและคราบเลือด';
-        formValues.gender = 'ชาย';
-        formValues.ethnicity = 'ชาวไทย';
-        formValues.age = '26';
-        formValues.build = 'สันทัด';
-        formValues.height = '175';
-        formValues.algorMortis = 'ร่างกายยังอุ่นอยู่';
-        formValues.rigorMortis = 'ยังไม่เกิดการแข็งตัวของกล้ามเนื้อ';
-        formValues.livorMortis = 'พบการตกสู่เบื้องต่ำของเลือดบริเวณด้านหน้าลำตัว กดจาง (Blanching)';
-        formValues.timeSinceDeath = '1-2 ชั่วโมง';
-        formValues.examHead = ['มีเลือดไหลออกจากรูหูและรูจมูก'];
-        formValues.examTrunk = 'คลำพบกระดูกซี่โครงหักและทรวงอกยุบตัวผิดรูป';
-        formValues.examExtremities = ['แขนหรือขาผิดรูปสงสัยกระดูกหัก'];
-        formValues.causeOfDeath = 'บาดเจ็บที่ศีรษะและสมองอย่างรุนแรง';
-        formValues.furtherAction = 'เห็นควรส่งตรวจหาสารเสพติดและแอลกอฮอล์ในเลือดร่วมกับการผ่าชันสูตรอย่างละเอียด';
+        formValues.ethnicity = 'ไทย';
+        formValues.age = 'วัยกลางคน';
+        formValues.build = 'สมส่วน';
+        formValues.fld_1796461321788 = 'เหลือง';
+        formValues.height = 'ผมตรง';
+        formValues.skinHair = 'ดำ';
+        formValues.fld_1796461731917 = 'ตัดสั้น';
+        formValues.fld_1796461739499 = 'สวมเสื้อยืดคอกลมสีเทา กางเกงขาสั้นสีดำ';
+        formValues.fld_1796461887727 = 'แขวนคออยู่ในท่ายืน';
+        formValues.fld_1796461987934 = 'ภายในห้องนอนบ้านพัก';
+        formValues.fld_1796462765964 = 'มีของเหลวคั่ง';
+        formValues.fld_1796463020331 = 'ไม่ระบุ';
+        formValues.livorMortis = 'พบปื้นสีแดงคล้ำจากการตกของเลือดสู่เบื้องต่ำภายหลังการตาย';
+        formValues.fld_1796463331385 = 'ปลายมือและปลายเท้า';
+        formValues.fld_1796463394019 = 'ปานกลาง';
+        formValues.rigorMortis = 'ศพแข็งตัวถึงเข่า';
+        formValues.causeOfDeath = 'สันนิษฐานว่าเสียชีวิตจากการขาดอากาศหายใจเนื่องจากผูกคอ';
         repeatableValues.sec_wounds = [
           {
-            woundType: 'แผลฉีกขาดขอบไม่เรียบ (Laceration)',
-            woundLocation: 'หน้าผากและขมับด้านขวา',
+            woundType: 'แผลถลอก',
+            woundLocation: 'ลำคอ',
+            woundSize: '1.5 x 22.0',
+            woundDetails: 'เป็นรอยกดรัดเฉียงขึ้นไปทางด้านหลังใบหู'
+          }
+        ];
+      } else if (presetKey === 'traffic') {
+        formValues.gender = 'ชาย';
+        formValues.ethnicity = 'ไทย';
+        formValues.age = 'วัยรุ่น';
+        formValues.build = 'สมส่วน';
+        formValues.fld_1796461321788 = 'ขาว';
+        formValues.height = 'ผมตรง';
+        formValues.skinHair = 'ดำ';
+        formValues.fld_1796461731917 = 'ตัดสั้น';
+        formValues.fld_1796461739499 = 'สวมเสื้อแจ็คเก็ตสีดำ กางเกงยีนส์ขายาว';
+        formValues.fld_1796461887727 = 'นอนคว่ำหน้า';
+        formValues.fld_1796461987934 = 'บนพื้นผิวจราจรถนนสายหลัก';
+        formValues.fld_1796462765964 = 'ซีด';
+        formValues.fld_1796463020331 = 'ซีด';
+        formValues.livorMortis = 'พบปื้นสีแดงคล้ำจากการตกของเลือดสู่เบื้องต่ำภายหลังการตาย';
+        formValues.fld_1796463331385 = 'ด้านหน้าลำตัว';
+        formValues.fld_1796463394019 = 'น้อย';
+        formValues.rigorMortis = 'ศพยังไม่แข็งตัว';
+        formValues.causeOfDeath = 'สันนิษฐานว่าเสียชีวิตจากการบาดเจ็บที่ศีรษะและอวัยวะภายในอย่างรุนแรงจากอุบัติเหตุจราจร';
+        repeatableValues.sec_wounds = [
+          {
+            woundType: 'แผลฉีกขาดขอบไม่เรียบ',
+            woundLocation: 'หน้าผากด้านขวา',
             woundSize: '4.5 x 1.5',
-            woundDetails: 'ขอบแผลฟกช้ำ ลึกถึงชั้นกระดูกกะโหลกศีรษะ'
+            woundDetails: 'ขอบแผลฟกช้ำ มีเลือดซึม'
           },
           {
-            woundType: 'แผลถลอก (Abrasion)',
-            woundLocation: 'หัวไหล่ขวาและท่อนแขนขวาด้านนอก',
-            woundSize: '12.0 x 8.0',
-            woundDetails: 'มีคราบฝุ่นดินและน้ำมันติดอยู่ตามรอยถลอก'
+            woundType: 'แผลถลอก',
+            woundLocation: 'ท่อนแขนขวาด้านนอก',
+            woundSize: '10.0 x 6.0',
+            woundDetails: 'มีคราบฝุ่นดินติดอยู่ตามรอยถลอก'
           }
         ];
       } else if (presetKey === 'natural') {
-        formValues.sceneLocation = 'บนเตียงนอนภายในห้องพัก';
-        formValues.bodyPosition = 'นอนหงายเหยียดยาวอยู่บนพื้น';
-        formValues.clothing = 'สวมเสื้อยืดคอกลมสีขาว กางเกงขายาวลายสก๊อต';
         formValues.gender = 'ชาย';
-        formValues.ethnicity = 'ชาวไทย';
-        formValues.age = '58';
-        formValues.build = 'ท้วม';
-        formValues.height = '168';
-        formValues.algorMortis = 'ตัวเย็นตามอุณหภูมิห้อง';
-        formValues.rigorMortis = 'เกิดการแข็งตัวของกล้ามเนื้อเต็มที่ทั่วร่างกาย';
-        formValues.livorMortis = 'พบการตกสู่เบื้องต่ำของเลือดบริเวณด้านหลังลำตัว กดไม่จาง (Non-blanching)';
-        formValues.timeSinceDeath = '6-10 ชั่วโมง';
-        formValues.examHead = ['ปกติ ไม่พบบาดแผล เยื่อบุตาไม่ซีด'];
-        formValues.examNeck = 'ปกติ ไม่พบบาดแผลหรือรอยกดรัด หลอดลมอยู่แนวกลาง';
-        formValues.examTrunk = 'ปกติ สมมาตรกันดี ไม่พบลักษณะกระดูกซี่โครงหักผิดรูป';
-        formValues.examExtremities = ['ปลายนิ้วมือและเล็บเท้าเขียวคล้ำ (Cyanosis)'];
-        formValues.causeOfDeath = 'ยังไม่สามารถระบุสาเหตุการตายได้แน่ชัดจากการตรวจสภาพศพภายนอก';
-        formValues.furtherAction = 'เห็นควรส่งศพไปผ่าชันสูตรอย่างละเอียดที่แผนกนิติเวชศาสตร์ เพื่อหาสาเหตุการตายที่แท้จริงต่อไป';
+        formValues.ethnicity = 'ไทย';
+        formValues.age = 'วัยชรา';
+        formValues.build = 'สมส่วน';
+        formValues.fld_1796461321788 = 'เหลือง';
+        formValues.height = 'ผมตรง';
+        formValues.skinHair = 'หงอกขาว';
+        formValues.fld_1796461731917 = 'ตัดสั้น';
+        formValues.fld_1796461739499 = 'สวมเสื้อยืดคอกลมสีขาว กางเกงขาสั้น';
+        formValues.fld_1796461887727 = 'นอนหงาย';
+        formValues.fld_1796461987934 = 'อยู่บนเตียง ในห้องนอนภายในบ้านชั้นเดียว';
+        formValues.fld_1796462765964 = 'ไม่ระบุ';
+        formValues.fld_1796463020331 = 'ไม่ระบุ';
+        formValues.livorMortis = 'พบปื้นสีแดงคล้ำจากการตกของเลือดสู่เบื้องต่ำภายหลังการตาย';
+        formValues.fld_1796463331385 = 'หลัง';
+        formValues.fld_1796463394019 = 'ปานกลาง';
+        formValues.rigorMortis = 'ศพแข็งตัวถึงเข่า';
+        formValues.fld_1796464913970 = 'ความดันโลหิตสูง, เบาหวาน';
+        formValues.fld_1796465233552 = 'เช้านี้ญาติมาพบว่าเสียชีวิตแล้วบนเตียงนอน';
+        formValues.causeOfDeath = 'สันนิษฐานว่าตายโดยสาเหตุธรรมชาติ';
         repeatableValues.sec_wounds = [];
       }
 
@@ -1609,12 +1707,20 @@
 
     function setAllNormalDefaults() {
       initializeFormValuesFromDefaults();
-      formValues.examDateTime = getCurrentLocalDateTimeISO();
+      appSchema.sections.forEach(sec => {
+        if (!sec.repeatable) {
+          sec.fields.forEach(f => {
+            if (f.type === 'datetime') {
+              formValues[f.id] = getCurrentLocalDateTimeISO();
+            }
+          });
+        }
+      });
       isManuallyEdited = false;
       document.getElementById('manual-edit-badge')?.classList.add('hidden');
       renderDynamicForm();
       generateAndRenderParagraph(true);
-      showToast('ตั้งค่าเริ่มต้นปกติทั้งหมดแล้ว');
+      showToast('ตั้งค่าเริ่มต้นทั้งหมดแล้ว');
     }
 
     function clearFormAnswers() {
