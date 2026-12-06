@@ -530,7 +530,7 @@
   <!-- JAVASCRIPT APPLICATION ENGINE                                         -->
   <!-- ===================================================================== -->
   <script>
-    const STORAGE_KEY = 'thai_forensic_report_builder_v4';
+    const STORAGE_KEY = 'thai_forensic_report_builder_v5';
     const THAI_MONTHS = [
       'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
       'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
@@ -587,8 +587,8 @@
               },
               {
                 "id": "age",
-                "label": "อายุประมาณ  / วัย",
-                "type": "select",
+                "label": "วัย",
+                "type": "radio",
                 "options": [
                   "วัยชรา",
                   "วัยกลางคน",
@@ -598,7 +598,7 @@
                 ],
                 "defaultValue": "",
                 "placeholder": "",
-                "template": "วัย{value} ปี",
+                "template": "วัย{value} ",
                 "connector": "none",
                 "customConnector": "",
                 "skipIfEmpty": true
@@ -642,7 +642,7 @@
               {
                 "id": "height",
                 "label": "เส้นผม",
-                "type": "select",
+                "type": "radio",
                 "options": [
                   "ผมตรง",
                   "ผมหยักศก",
@@ -671,13 +671,10 @@
               {
                 "id": "fld_1796461731917",
                 "label": "ทรงผม",
-                "type": "select",
-                "options": [
-                  "ตัดสั้น",
-                  "ไว้ยาว"
-                ],
+                "type": "text",
+                "options": [],
                 "defaultValue": "",
-                "placeholder": "",
+                "placeholder": "เช่น ไว้ยาว, ตัดสั้น, รองทรง",
                 "template": "{value}",
                 "connector": "none",
                 "customConnector": "",
@@ -755,13 +752,13 @@
               {
                 "id": "fld_1796462765964",
                 "label": "เยื่อบุตา",
-                "type": "select",
+                "type": "radio",
                 "options": [
                   "ซีด",
                   "มีของเหลวคั่ง",
                   "ไม่ระบุ"
                 ],
-                "defaultValue": "เกิดการแข็งตัวของกล้ามเนื้อเต็มที่ทั่วร่างกาย",
+                "defaultValue": "",
                 "placeholder": "",
                 "template": "เยื่อบุตา{value}",
                 "connector": "space",
@@ -771,7 +768,7 @@
               {
                 "id": "fld_1796463020331",
                 "label": "เล็บมือ",
-                "type": "select",
+                "type": "radio",
                 "options": [
                   "ซีด",
                   "ไม่ระบุ"
@@ -821,7 +818,7 @@
                   "มาก",
                   "ไม่ระบุ"
                 ],
-                "defaultValue": "หลัง",
+                "defaultValue": "",
                 "placeholder": "ลำตัว หลัง มือ เท้า",
                 "template": "ปริมาณ{value}",
                 "connector": "space",
